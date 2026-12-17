@@ -7,8 +7,26 @@ namespace Toli
 {
     public partial class Form1 : Form
     {
-        string connectionString = "Data Source=Dictionary3Lang.db";
+        // Program Files-д бичих эрхгүй тул өгөгдлийн санг %LocalAppData%\Toli дотор хадгална.
+        string connectionString = "Data Source=" + GetDatabasePath();
         int selectedId = 0;
+
+        private static string GetDatabasePath()
+        {
+            string dataDir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Toli");
+            Directory.CreateDirectory(dataDir);
+
+            string dbPath = Path.Combine(dataDir, "Dictionary3Lang.db");
+            if (!File.Exists(dbPath))
+            {
+                // Анх ажиллахад суулгацтай ирсэн өгөгдлийн санг хуулна.
+                string bundled = Path.Combine(AppContext.BaseDirectory, "Dictionary3Lang.db");
+                if (File.Exists(bundled))
+                    File.Copy(bundled, dbPath);
+            }
+            return dbPath;
+        }
 
         public Form1()
         {
@@ -37,6 +55,49 @@ namespace Toli
                 {
                     cmd.ExecuteNonQuery();
                 }
+
+                SeedDefaultWords(connection);
+            }
+        }
+
+        // Толь хоосон байвал анхны 10 үгийг нэмнэ.
+        private static void SeedDefaultWords(SqliteConnection connection)
+        {
+            using (var countCmd = new SqliteCommand("SELECT COUNT(*) FROM Dictionary", connection))
+            {
+                if (Convert.ToInt64(countCmd.ExecuteScalar()) > 0)
+                    return;
+            }
+
+            string[,] words =
+            {
+                { "Hello",  "Привет",  "Сайн уу" },
+                { "Book",   "Книга",   "Ном" },
+                { "Water",  "Вода",    "Ус" },
+                { "House",  "Дом",     "Байшин" },
+                { "Friend", "Друг",    "Найз" },
+                { "Sun",    "Солнце",  "Нар" },
+                { "School", "Школа",   "Сургууль" },
+                { "Mother", "Мама",    "Ээж" },
+                { "Horse",  "Лошадь",  "Морь" },
+                { "Thank you", "Спасибо", "Баярлалаа" },
+            };
+
+            using (var tx = connection.BeginTransaction())
+            using (var cmd = new SqliteCommand(
+                "INSERT INTO Dictionary (English, Russian, Mongolian) VALUES (@en, @ru, @mn)", connection, tx))
+            {
+                var en = cmd.Parameters.Add("@en", SqliteType.Text);
+                var ru = cmd.Parameters.Add("@ru", SqliteType.Text);
+                var mn = cmd.Parameters.Add("@mn", SqliteType.Text);
+                for (int i = 0; i < words.GetLength(0); i++)
+                {
+                    en.Value = words[i, 0];
+                    ru.Value = words[i, 1];
+                    mn.Value = words[i, 2];
+                    cmd.ExecuteNonQuery();
+                }
+                tx.Commit();
             }
         }
 
@@ -158,6 +219,24 @@ namespace Toli
                 ClearInputs();
                 LoadData();
             }
+        }
+
+        private void btnAbout_Click(object sender, EventArgs e)
+        {
+            using (var about = new AboutForm())
+            {
+                about.ShowDialog(this);
+            }
+        }
+
+        // Оюутны код, нэрийг харуулна.
+        private void btnStudent_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(
+                $"Оюутны код: {AboutForm.StudentCode}\r\nНэр: {AboutForm.StudentName}",
+                "Миний мэдээлэл",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
         }
 
         private void btnSearch_Click(object sender, EventArgs e)

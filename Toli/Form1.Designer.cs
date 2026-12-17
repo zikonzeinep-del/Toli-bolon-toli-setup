@@ -23,6 +23,8 @@
             btnUpdate = new Button();
             btnDelete = new Button();
             btnSearch = new Button();
+            btnAbout = new Button();
+            btnStudent = new Button();
             dataGridView1 = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -95,6 +97,26 @@
             btnSearch.UseVisualStyleBackColor = true;
             btnSearch.Click += btnSearch_Click;
             // 
+            // btnAbout
+            // 
+            btnAbout.Location = new Point(394, 75);
+            btnAbout.Name = "btnAbout";
+            btnAbout.Size = new Size(113, 24);
+            btnAbout.TabIndex = 9;
+            btnAbout.Text = "Програмын тухай";
+            btnAbout.UseVisualStyleBackColor = true;
+            btnAbout.Click += btnAbout_Click;
+            //
+            // btnStudent
+            //
+            btnStudent.Location = new Point(26, 366);
+            btnStudent.Name = "btnStudent";
+            btnStudent.Size = new Size(150, 28);
+            btnStudent.TabIndex = 10;
+            btnStudent.Text = "Миний мэдээлэл";
+            btnStudent.UseVisualStyleBackColor = true;
+            btnStudent.Click += btnStudent_Click;
+            //
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -109,7 +131,9 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(542, 384);
+            ClientSize = new Size(542, 410);
+            Controls.Add(btnStudent);
+            Controls.Add(btnAbout);
             Controls.Add(dataGridView1);
             Controls.Add(btnSearch);
             Controls.Add(txtSearch);
@@ -135,6 +159,8 @@
         private System.Windows.Forms.Button btnUpdate;
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Button btnSearch;
+        private System.Windows.Forms.Button btnAbout;
+        private System.Windows.Forms.Button btnStudent;
         private System.Windows.Forms.DataGridView dataGridView1;
     }
 }

@@ -187,7 +187,7 @@
             }
             "{3C67513D-01DD-4637-8A68-80971EB9504F}:_D6CB28D525754069BFE191903A19847D"
             {
-            "DefaultLocation" = "8:[ProgramFiles64Folder][Manufacturer]\\[ProductName]"
+            "DefaultLocation" = "8:[LocalAppDataFolder]Programs\\[ProductName]"
             "Name" = "8:#1925"
             "AlwaysCreate" = "11:FALSE"
             "Condition" = "8:"
@@ -224,15 +224,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Toli"
-        "ProductCode" = "8:{7885F43B-B37C-4D29-915F-416BE23FFF87}"
-        "PackageCode" = "8:{3BF51EA8-A439-4F25-AECD-7EB6ABECAB4F}"
+        "ProductCode" = "8:{4BB811E3-5B0F-4D25-A70F-6383ED9552AA}"
+        "PackageCode" = "8:{34918EA0-F429-4124-A733-73398607D472}"
         "UpgradeCode" = "8:{2974C3D8-37FB-428F-8E07-434B2E0BA681}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:FALSE"
-        "ProductVersion" = "8:1.0.1"
+        "ProductVersion" = "8:1.0.2"
         "Manufacturer" = "8:Toli"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -248,8 +248,8 @@
         "UseSystemSearchPath" = "11:TRUE"
         "TargetPlatform" = "3:1"
         "PreBuildEvent" = "8:dotnet publish $(ProjectDir)..\\Toli\\Toli.csproj -c Release"
-        "PostBuildEvent" = "8:"
-        "RunPostBuildEvent" = "3:0"
+        "PostBuildEvent" = "8:powershell -NoProfile -ExecutionPolicy Bypass -File \"$(ProjectDir)make-peruser.ps1\" \"$(BuiltOuputPath)\""
+        "RunPostBuildEvent" = "3:1"
         }
         "Registry"
         {
@@ -758,7 +758,7 @@
                             "ContextData" = "8:1;True=1;False=0"
                             "Attributes" = "3:0"
                             "Setting" = "3:0"
-                            "Value" = "3:1"
+                            "Value" = "3:0"
                             "DefaultValue" = "3:1"
                             "UsePlugInResources" = "11:TRUE"
                             }
